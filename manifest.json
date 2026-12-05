@@ -1,0 +1,14 @@
+
+{
+  "id": "./",
+  "name": "CAPAX",
+  "short_name": "CAPAX",
+  "description": "CAPAX - Gaming Performance",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#100609",
+  "theme_color": "#160609",
+  "icons": []
+}

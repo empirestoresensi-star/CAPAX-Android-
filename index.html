@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#160609">
+<meta name="description" content="CAPAX - Desempenho e ferramentas gamer.">
+<title>CAPAX</title>
+
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22CAPAX%22%2C%22short_name%22%3A%22CAPAX%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23160609%22%2C%22theme_color%22%3A%22%23160609%22%7D">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+background:#100609;color:white;
+font-family:Arial,sans-serif;
+padding-bottom:90px;
+}
+header{
+padding:25px 20px;
+background:#1b080d;
+border-bottom:1px solid #45101d;
+}
+.logo{font-size:30px;font-weight:900;color:#ed2945}
+.logo span{color:white}
+.subtitle{color:#a98c91;font-size:11px;margin-top:5px}
+main{padding:20px}
+.page{display:none}
+.page.active{display:block}
+h2{font-size:23px;margin-bottom:8px}
+.description{color:#a98c91;font-size:13px;margin-bottom:22px}
+.card{
+background:#1c0c11;border:1px solid #491521;
+border-radius:17px;padding:19px;margin-bottom:15px;
+}
+.card h3{font-size:17px;margin-bottom:8px}
+.card p{font-size:12px;color:#bba4a9;line-height:1.5}
+.action{
+width:100%;border:0;border-radius:12px;
+padding:16px;background:#a90e2c;color:white;
+font-size:14px;font-weight:bold;margin-top:15px;
+}
+.action:active{background:#e32343}
+.progress{
+height:9px;background:#35121c;border-radius:20px;
+overflow:hidden;margin-top:18px;display:none
+}
+.bar{height:100%;width:0;background:#ed2945;transition:width .2s}
+.status{font-size:12px;color:#ed7185;margin-top:12px}
+.hold{user-select:none;touch-action:none}
+nav{
+position:fixed;bottom:0;left:0;width:100%;
+display:flex;justify-content:space-around;
+background:#19090e;border-top:1px solid #491521;
+padding:13px 3px calc(13px + env(safe-area-inset-bottom));
+}
+nav button{
+background:none;border:0;color:#997b82;
+font-size:10px;display:flex;flex-direction:column;
+align-items:center;gap:5px
+}
+nav button strong{font-size:21px}
+nav button.active{color:#ed2945}
+.metric{font-size:25px;font-weight:bold;color:#ed2945;margin:10px 0}
+</style>
+</head>
+
+<body>
+<header>
+<div class="logo">CAPA<span>X</span></div>
+<div class="subtitle">GAMING PERFORMANCE</div>
+</header>
+
+<main>
+<section class="page active" id="home">
+<h2>Bem-vindo ao CAPAX</h2>
+<p class="description">Seu centro de desempenho gamer.</p>
+
+<div class="card">
+<h3>⚡ Otimização</h3>
+<p>Prepare seu aparelho para uma sessão de jogo.</p>
+<button class="action" onclick="go('optimization')">ABRIR OTIMIZAÇÃO</button>
+</div>
+
+<div class="card">
+<h3>🎯 Estabilizar mira</h3>
+<p>Treinamento e ajustes para ajudar na precisão.</p>
+<button class="action" onclick="go('aim')">ABRIR MIRA</button>
+</div>
+
+<div class="card">
+<h3>🚀 Boost</h3>
+<p>Verifique as condições de desempenho do aparelho.</p>
+<button class="action" onclick="go('boost')">ABRIR BOOST</button>
+</div>
+</section>
+
+<section class="page" id="optimization">
+<h2>Otimização</h2>
+<p class="description">Preparação do aparelho para jogar.</p>
+<div class="card">
+<h3>⚡ OTIMIZAR AGORA</h3>
+<p>Segure o botão para iniciar a verificação e executar os ajustes disponíveis.</p>
+<button class="action hold" id="optButton">SEGURE PARA OTIMIZAR</button>
+<div class="progress" id="optProgress"><div class="bar" id="optBar"></div></div>
+<div class="status" id="optStatus">Aguardando início...</div>
+</div>
+<div class="card">
+<h3>Informações</h3>
+<p>O Android limita o acesso de aplicativos comuns a processos internos do sistema. O CAPAX executará somente ações permitidas.</p>
+</div>
+</section>
+
+<section class="page" id="boost">
+<h2>Boost</h2>
+<p class="description">Verificação de desempenho.</p>
+<div class="card">
+<h3>🚀 MELHORAR DESEMPENHO</h3>
+<p>Inicie uma verificação e receba recomendações para melhorar a estabilidade.</p>
+<button class="action" onclick="startBoost()">MELHORAR DESEMPENHO</button>
+<div class="progress" id="boostProgress"><div class="bar" id="boostBar"></div></div>
+<div class="status" id="boostStatus">Aguardando início...</div>
+</div>
+<div class="card">
+<h3>📱 Seu aparelho</h3>
+<div class="metric" id="device">Android</div>
+<p>Informações básicas disponibilizadas pelo navegador.</p>
+</div>
+</section>
+
+<section class="page" id="aim">
+<h2>Estabilizar mira</h2>
+<p class="description">Treine sua precisão no Free Fire.</p>
+<div class="card">
+<h3>🎯 Treinamento de mira</h3>
+<p>Pratique movimentos curtos e controlados, mantendo a precisão.</p>
+<button class="action" onclick="alert('Treine movimentos suaves e consistentes!')">COMEÇAR TREINO</button>
+</div>
+<div class="card">
+<h3>Sensibilidade</h3>
+<p>Registre e compare configurações de sensibilidade para encontrar a que funciona melhor para você.</p>
+</div>
+</section>
+
+<section class="page" id="profile">
+<h2>Perfil</h2>
+<p class="description">Informações do CAPAX.</p>
+<div class="card">
+<h3>CAPAX</h3>
+<p>Versão 1.0</p>
+<p style="margin-top:10px">Gaming Performance</p>
+</div>
+</section>
+</main>
+
+<nav>
+<button class="active" data-page="home" onclick="go('home')"><strong>⌂</strong>Início</button>
+<button data-page="optimization" onclick="go('optimization')"><strong>⚡</strong>Otimização</button>
+<button data-page="boost" onclick="go('boost')"><strong>🚀</strong>Boost</button>
+<button data-page="profile" onclick="go('profile')"><strong>●</strong>Perfil</button>
+</nav>
+
+<script>
+function go(page){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(page).classList.add('active');
+document.querySelectorAll('nav button').forEach(b=>{
+b.classList.toggle('active',b.dataset.page===page);
+});
+}
+
+let holding=false,timer=null;
+const btn=document.getElementById('optButton');
+function stopHold(){
+holding=false;
+clearInterval(timer);
+}
+btn.addEventListener('pointerdown',e=>{
+e.preventDefault();
+if(holding)return;
+holding=true;
+let value=0;
+const progress=document.getElementById('optProgress');
+const bar=document.getElementById('optBar');
+const status=document.getElementById('optStatus');
+progress.style.display='block';
+status.textContent='Verificando condições...';
+timer=setInterval(()=>{
+if(!holding){stopHold();return}
+value+=2;
+bar.style.width=value+'%';
+if(value>=100){
+stopHold();
+status.textContent='Verificação concluída! Confira as recomendações.';
+}
+},70);
+});
+['pointerup','pointerleave','pointercancel'].forEach(event=>{
+btn.addEventListener(event,stopHold);
+});
+
+function startBoost(){
+const progress=document.getElementById('boostProgress');
+const bar=document.getElementById('boostBar');
+const status=document.getElementById('boostStatus');
+progress.style.display='block';
+bar.style.width='0%';
+let value=0;
+status.textContent='Verificando desempenho...';
+const timer=setInterval(()=>{
+value+=5;
+bar.style.width=value+'%';
+if(value>=100){
+clearInterval(timer);
+status.textContent='Verificação concluída! Nenhuma alteração de sistema foi aplicada.';
+}
+},100);
+}
+
+document.getElementById('device').textContent=
+/Android/i.test(navigator.userAgent)?'Android':'Dispositivo móvel';
+</script>
+</body>
+  </html>
+  
